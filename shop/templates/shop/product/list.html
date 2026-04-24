@@ -1,0 +1,14 @@
+{% load static %}
+{% if not category and not query %}
+<section class="category-tiles">
+    {% for c in popular_categories %}
+        {% with 'img/categories/'|add:c.slug|add:'.jpg' as bg %}
+            <a href="{{ c.url }}" 
+               class="category-tile" 
+               style="background-image: url('{% static bg %}')">
+                <span>{{ c.name }}</span>
+            </a>
+        {% endwith %}
+    {% endfor %}
+</section>
+{% endif %}

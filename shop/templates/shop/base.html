@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Shop Project{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 0; }
+        .container { width: 80%; margin: auto; overflow: hidden; padding: 20px; }
+        header { background: #35424a; color: #ffffff; padding-top: 30px; min-height: 70px; border-bottom: #e8491d 3px solid; }
+        nav a { color: #ffffff; text-decoration: none; text-transform: uppercase; font-size: 16px; margin-right: 15px; }
+        .cart-info { float: right; color: #ffffff; font-size: 14px; }
+        footer { padding: 20px; margin-top: 20px; color: #ffffff; background-color: #e8491d; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>My Online Shop</h1>
+            <nav>
+                <a href="/">Главная</a>
+                <a href="/catalog/">Каталог</a>
+                <span class="cart-info">
+                    {% with total_items=cart|length %}
+                        {% if total_items > 0 %}
+                            Ваша корзина: 
+                            <a href="{% url 'cart:cart_detail' %}" style="text-transform: none; margin: 0;">
+                                <b>{{ total_items }}</b> изд., <b>{{ cart.get_total_price }}</b> руб.
+                            </a>
+                        {% else %}
+                            Ваша корзина пуста
+                        {% endif %}
+                    {% endwith %}
+                </span>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <footer>
+        <p>Shop Project &copy; 2026</p>
+    </footer>
+
+</body>
+</html>
+
